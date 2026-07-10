@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rebecca and the Rats of Bangor — Character Sheets</title>
+<style>
+  :root {
+    --page-bg: #cfc3a3;
+    --paper: #f3e8cf;
+    --paper-shade: #e9d9b3;
+    --ink: #2a1d12;
+    --ink-soft: #55432c;
+    --rule: #a9884f;
+    --burgundy: #7c1f2b;
+    --burgundy-deep: #4f141c;
+    --gold-soft: #a9884f;
+    --void: #1c1210;
+    --void-line: #6a2a2a;
+    --blood: #8f2530;
+    --blood-bright: #c94b3f;
+    --toolbar-bg: #241b12;
+    --toolbar-fg: #f3e8cf;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif; }
+  body { font-size: 15px; line-height: 1.35; }
+  h1, h2, h3 { font-family: Georgia, 'Big Caslon', 'Times New Roman', serif; margin: 0; }
+  .toolbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--toolbar-bg); color: var(--toolbar-fg); padding: 12px 24px; font-size: 13px; letter-spacing: 0.04em; }
+  .toolbar .title { font-variant: small-caps; letter-spacing: 0.12em; font-size: 15px; color: #e7d8ac; }
+  .toolbar button { font-family: inherit; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--blood); color: #f6ece0; border: 1px solid #d9b978; border-radius: 3px; padding: 8px 16px; cursor: pointer; }
+  .toolbar button:hover { background: var(--blood-bright); }
+  .toolbar .hint { opacity: 0.75; font-size: 12px; }
+  .desk { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 16px 60px; }
+  .sheet { width: 8.5in; max-width: 100%; min-height: 11in; background: var(--paper); box-shadow: 0 8px 28px rgba(0,0,0,0.45); position: relative; padding: 0.25in; }
+  .sheet-frame { position: relative; border: 3px double var(--rule); padding: 3px; min-height: 10.5in; background-image: radial-gradient(ellipse at 15% 10%, rgba(124,31,43,0.05), transparent 45%), radial-gradient(ellipse at 85% 90%, rgba(124,31,43,0.05), transparent 45%); }
+  .boss .sheet-frame { border-color: var(--void-line); }
+  .corner { position: absolute; width: 9px; height: 9px; background: var(--gold-soft); transform: rotate(45deg); z-index: 2; }
+  .boss .corner { background: var(--blood-bright); }
+  .corner.tl { top: -5px; left: -5px; } .corner.tr { top: -5px; right: -5px; } .corner.bl { bottom: -5px; left: -5px; } .corner.br { bottom: -5px; right: -5px; }
+  .sheet-inner { border: 1px solid var(--rule); padding: 0.2in 0.35in; min-height: 10.35in; display: flex; flex-direction: column; gap: 10px; }
+  .boss .sheet-inner { border-color: var(--void-line); }
+  .sheet-band { background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-deep) 100%); color: #f2e2c2; padding: 9px 20px 10px; border-radius: 2px; position: relative; }
+  .boss .sheet-band { background: linear-gradient(180deg, var(--blood) 0%, var(--void) 100%); border: 1px solid var(--void-line); }
+  .npc .sheet-band { background: linear-gradient(180deg, #6d5a24 0%, #46390f 100%); }
+  .band-index { position: absolute; top: 8px; right: 14px; font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.08em; color: #d8c493; font-variant-numeric: tabular-nums; }
+  .char-name { font-size: 28px; letter-spacing: 0.03em; padding-right: 62px; }
+  .char-subname { font-size: 14px; color: #d8c493; font-style: italic; margin-top: 2px; }
+  .band-meta { margin-top: 4px; font-variant: small-caps; letter-spacing: 0.08em; font-size: 13.5px; color: #e7d8ac; }
+  .band-meta span:not(:last-child)::after { content: " \2022 "; color: #b98; padding: 0 2px; }
+  .bio { margin: 0; padding: 6px 0 6px 16px; border-left: 3px solid var(--gold-soft); font-style: italic; color: var(--ink-soft); font-size: 12px; line-height: 1.38; }
+  .boss .bio { border-left-color: var(--blood-bright); }
+  .bio .drop { float: left; font-style: normal; font-weight: 700; font-size: 36px; line-height: 0.75; color: var(--burgundy); padding: 3px 6px 0 0; }
+  .abilities { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+  .ability, .core-stat { border: 1.5px solid var(--rule); border-radius: 6px; background: var(--paper-shade); text-align: center; }
+  .ability { display: flex; flex-direction: column; align-items: center; padding: 7px 4px 6px; }
+  .ability .label, .core-stat .clabel { font-variant: small-caps; letter-spacing: 0.12em; font-weight: 700; font-size: 11px; color: var(--burgundy-deep); }
+  .ability .mod { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--burgundy-deep); display: flex; align-items: center; justify-content: center; font-family: 'Courier New', monospace; font-weight: 700; font-size: 16px; margin: 4px 0 3px; background: var(--paper); }
+  .ability .score { font-family: 'Courier New', monospace; font-size: 11.5px; color: var(--ink-soft); }
+  .core-stats { display: flex; gap: 9px; flex-wrap: wrap; }
+  .core-stat { flex: 1 1 0; min-width: 95px; padding: 5px 4px 6px; }
+  .core-stat .cval { font-family: 'Courier New', monospace; font-size: 17px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .core-stat .csub { font-size: 10px; color: var(--ink-soft); }
+  .two-col { display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px; flex: 1; }
+  .col { display: flex; flex-direction: column; gap: 10px; }
+  .section-box { border: 1px solid var(--rule); background: rgba(255,255,255,0.18); border-radius: 4px; padding: 7px 13px 8px; }
+  .section-box.grow { flex: 1; }
+  .section-box h3 { font-size: 11.5px; font-variant: small-caps; letter-spacing: 0.12em; color: var(--burgundy-deep); border-bottom: 1px solid var(--rule); padding-bottom: 3px; margin-bottom: 5px; margin-top: 7px; }
+  .section-box h3:first-child { margin-top: 0; }
+  .lines .line { display: flex; align-items: baseline; font-size: 12px; margin-bottom: 2px; }
+  .lines .line .lname { flex: 0 0 auto; white-space: nowrap; }
+  .lines .line .dots { flex: 1; border-bottom: 1px dotted var(--rule); margin: 0 5px; transform: translateY(-3px); }
+  .lines .line .lval { font-family: 'Courier New', monospace; font-weight: 700; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+  .meta-line { font-size: 11.5px; margin-top: 4px; color: var(--ink-soft); }
+  .meta-line strong { color: var(--ink); }
+  .traits { margin: 0; padding: 0; list-style: none; }
+  .traits li { font-size: 11.4px; margin-bottom: 4px; }
+  .traits li strong { color: var(--burgundy-deep); }
+  .section-box p.plain { font-size: 12px; margin: 0; }
+  .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .quad-item, .weakness-box { border: 1px solid var(--rule); border-radius: 4px; padding: 5px 11px 6px; background: rgba(255,255,255,0.15); }
+  .quad-label { display: block; font-variant: small-caps; letter-spacing: 0.1em; font-size: 10.2px; font-weight: 700; color: var(--burgundy-deep); margin-bottom: 2px; }
+  .quad-item p, .weakness-box p { margin: 0; font-size: 11.3px; }
+  .weakness-box { border-color: var(--void-line); background: rgba(143,37,48,0.08); margin-top: 8px; }
+  .weakness-box .quad-label { color: var(--blood); }
+  .cover .sheet-inner { justify-content: center; align-items: center; text-align: center; gap: 22px; }
+  .cover-crest { width: 74px; height: 74px; border: 2px solid var(--burgundy-deep); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Courier New', monospace; font-size: 26px; color: var(--burgundy-deep); }
+  .cover h1 { font-size: 42px; letter-spacing: 0.03em; color: var(--burgundy-deep); }
+  .cover .subtitle { font-style: italic; color: var(--ink-soft); font-size: 15px; }
+  .cover-rule { width: 200px; height: 1px; background: var(--rule); }
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 40px; text-align: left; width: 84%; max-width: 520px; }
+  .toc-item { display: flex; align-items: baseline; font-size: 13px; }
+  .toc-item .tnum { font-family: 'Courier New', monospace; color: var(--burgundy-deep); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  .toc-item .tdots { flex: 1; border-bottom: 1px dotted var(--rule); margin: 0 5px; transform: translateY(-3px); }
+  .cover-note { font-size: 11px; color: var(--ink-soft); max-width: 460px; margin: 0; }
+  @media print {
+    .toolbar { display: none; }
+    body, .desk { background: white; padding: 0; gap: 0; }
+    .sheet { box-shadow: none; width: auto; min-height: 10.5in; page-break-after: always; break-after: page; padding: 0.22in; }
+    .sheet:last-child { page-break-after: auto; }
+  }
+  @page { size: letter; margin: 0.25in; }
+  @media (max-width: 720px) {
+    .abilities { grid-template-columns: repeat(3, 1fr); }
+    .two-col, .quad, .toc { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="title">Rebecca &amp; the Rats of Bangor &mdash; Character Sheets</span>
+  <span class="hint">16 sheets &middot; Letter size &middot; one character per printed page</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+<div class="desk">
+
+  <section class="sheet cover">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <div class="cover-crest">R</div>
+        <h1>Rebecca and the Rats of Bangor</h1>
+        <div class="subtitle">Character Compendium &mdash; Bios &amp; 5e-style Character Sheets</div>
+        <div class="cover-rule"></div>
+        <div class="toc"><div class="toc-item"><span class="tnum">01</span>Rebecca Stonehardt<span class="tdots"></span></div><div class="toc-item"><span class="tnum">02</span>George Stonehardt<span class="tdots"></span></div><div class="toc-item"><span class="tnum">03</span>Tiki<span class="tdots"></span></div><div class="toc-item"><span class="tnum">04</span>Tio<span class="tdots"></span></div><div class="toc-item"><span class="tnum">05</span>Greyman<span class="tdots"></span></div><div class="toc-item"><span class="tnum">06</span>Shephard<span class="tdots"></span></div><div class="toc-item"><span class="tnum">07</span>Winfield / The Madonna / The Lady<span class="tdots"></span></div><div class="toc-item"><span class="tnum">08</span>Oscar<span class="tdots"></span></div><div class="toc-item"><span class="tnum">09</span>Colonel Kenji<span class="tdots"></span></div><div class="toc-item"><span class="tnum">10</span>Hoogin<span class="tdots"></span></div><div class="toc-item"><span class="tnum">11</span>Leana<span class="tdots"></span></div><div class="toc-item"><span class="tnum">12</span>The Oracle<span class="tdots"></span></div><div class="toc-item"><span class="tnum">13</span>The Parson<span class="tdots"></span></div><div class="toc-item"><span class="tnum">14</span>The Mayor<span class="tdots"></span></div><div class="toc-item"><span class="tnum">15</span>The Librarian<span class="tdots"></span></div><div class="toc-item"><span class="tnum">16</span>Tavers<span class="tdots"></span></div></div>
+        <p class="cover-note">Compiled from the Markdown character compendium. Stat blocks are 5e-flavored approximations built to capture character, not necessarily balanced for actual play. Press Print, or Ctrl/Cmd+P, to print each sheet on its own page.</p>
+        <p class="cover-note">16 character sheets &middot; Letter size &middot; one character per printed page</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">01 / 16</div>
+          <h2 class="char-name">Rebecca Stonehardt</h2>
+          
+          <div class="band-meta"><span>Human (Awakened)</span><span>Sorcerer 3 (Nanite Bloodline, reflavored Wild Magic)</span><span>Orphan</span><span>Neutral Good</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">F</span>ourteen years old, motherless since birth, and marked by a plague that wants to make her into something more than human &mdash; Rebecca just wants to go home, except home doesn&#x27;t exist anymore. She&#x27;s watched her father die, been hunted by a wolf that used to be a man, tortured by rats, and gaslit by an ancient intelligence wearing the face of the Virgin Mary. What she has left: her mother&#x27;s journal, her father&#x27;s homemade nail polish, a paring knife, and a stubborn refusal to give anyone &mdash; human, animal, or god &mdash; the satisfaction of watching her break. She didn&#x27;t ask for the power humming under her skin. She&#x27;s starting to use it anyway.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">&minus;1</span><span class="score">8</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">CON</span><span class="mod">+1</span><span class="score">13</span></div><div class="ability"><span class="label">INT</span><span class="mod">+1</span><span class="score">13</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+0</span><span class="score">10</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+3</span><span class="score">16</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">12</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">22</div><div class="csub">3d6+3</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">30 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+2</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Constitution</span><span class="dots"></span><span class="lval">+3</span></div><div class="line"><span class="lname">Charisma</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Persuasion</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Survival</span><span class="dots"></span><span class="lval">+2</span></div><div class="line"><span class="lname">Insight</span><span class="dots"></span><span class="lval">+2</span></div><div class="line"><span class="lname">Nature</span><span class="dots"></span><span class="lval">+3</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common; telepathic <em>Awakened Speech</em> with Marked/Sender creatures</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">Father&#x27;s revolver (1 round remaining, reflavored hand crossbow), paring knife (dagger), gathering pouch, mother&#x27;s journal, backpack, vial of black nail polish</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>The Mark (Racial):</strong> You can innately sense and communicate telepathically with other Awakened creatures within 60 ft.</li><li><strong>Nanite Surge (Sorcery Point mechanic):</strong> When you take damage while below half HP, you may spend your reaction to trigger a Wild Surge &mdash; roll on the Wild Magic Surge table, reflavored as an uncontrolled burst from the tattoo running up your left arm.</li><li><strong>Fingertips of Lightning (3rd-level spell, reflavored <em>Shatter</em>):</strong> A cone of raw energy erupts from your left hand.</li><li><strong>Survivor&#x27;s Grit:</strong> Advantage on Constitution saves to avoid exhaustion.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>I&#x27;ve buried my father with my own hands. I don&#x27;t scare easy anymore.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Independence.</em> &quot;I&#x27;ll find my own place in this world, on my own terms.&quot;</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>Her mother&#x27;s journal and her father&#x27;s memory</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Doesn&#x27;t know when to stop pushing forward, even at cost to herself</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">02 / 16</div>
+          <h2 class="char-name">George Stonehardt</h2>
+          
+          <div class="band-meta"><span>Human</span><span>Fighter 5 (Champion)</span><span>Guild Artisan (Blacksmith)</span><span>Lawful Good</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">A</span>blacksmith, tinkerer, and widower who raised his daughter alone in a town that never let him forget she was different. Practical to a fault, allergic to talking about his feelings, and quietly radical &mdash; he&#x27;s spent years reverse-engineering pre-fall technology with his friend Tavers, all while nursing a grief for his late wife Anica that he&#x27;s never fully let go of. When Redemption turns on Rebecca, he doesn&#x27;t hesitate for a second before running.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+3</span><span class="score">16</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">CON</span><span class="mod">+2</span><span class="score">15</span></div><div class="ability"><span class="label">INT</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+1</span><span class="score">13</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+0</span><span class="score">10</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">16</div><div class="csub">worked leathers</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">44</div><div class="csub">5d10+10</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">30 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+3</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Strength</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Constitution</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Smith&#x27;s Tools</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Investigation</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Athletics</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Survival</span><span class="dots"></span><span class="lval">+4</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">Homemade revolver and reloads, hunting rifle, blacksmith&#x27;s tools, satchel of scavenged parts</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Tinkerer&#x27;s Instinct:</strong> Advantage on checks to jury-rig, repair, or reverse-engineer pre-fall devices (guns, cameras, batteries).</li><li><strong>Improved Critical:</strong> Scores a critical hit on a 19 or 20.</li><li><strong>Protective Instinct:</strong> When an ally within 5 ft. is hit, you may use your reaction to interpose yourself, becoming the target instead.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Closed off about everything except what needs doing right now.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Protection.</em> &quot;Nothing matters more than my daughter&#x27;s safety.&quot;</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>Rebecca, and the memory of his wife Anica</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Refuses help even when he desperately needs it</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">03 / 16</div>
+          <h2 class="char-name">Tiki</h2>
+          
+          <div class="band-meta"><span>Awakened Beast (Mountain Grey Squirrel)</span><span>Ranger 5 (Hunter)</span><span>Outlander</span><span>Neutral Good</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">A</span>Mountain Grey squirrel raised without language, who found an ancient AI (&quot;the Oracle&quot;) buried in the ruins south of Puget Sound and brought it &mdash; and himself &mdash; to a colony of talking Chickaree squirrels who have never quite let him forget he doesn&#x27;t belong. Head Spear of an irregular unit, deadliest marksman in the Cohort, secret reader of Kipling. He didn&#x27;t ask to fall in love with a dog and a human girl he&#x27;s supposed to have nothing to do with. He did it anyway.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+4</span><span class="score">18</span></div><div class="ability"><span class="label">CON</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">INT</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+1</span><span class="score">13</span></div><div class="ability"><span class="label">CHA</span><span class="mod">&minus;1</span><span class="score">8</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">16</div><div class="csub">natural + cloak</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">44</div><div class="csub">5d10+10</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">40 ft., climb 40 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+3</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Strength</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Dexterity</span><span class="dots"></span><span class="lval">+7</span></div><div class="line"><span class="lname">Acrobatics</span><span class="dots"></span><span class="lval">+7</span></div><div class="line"><span class="lname">Survival</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Perception</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Athletics</span><span class="dots"></span><span class="lval">+5</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common (English), Chickaree Glyph-Speech, rudimentary Spanish</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">Sling with 7 iron pellets, spear/pike, Cohort cloak, a battered collection of Kipling&#x27;s poems</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Glider Membrane (Racial):</strong> You can use a reaction when falling to reduce fall damage by half and glide horizontally up to your fall distance.</li><li><strong>Colossus Slayer:</strong> Once per turn, deal an extra 1d8 damage to a creature below its hit point maximum.</li><li><strong>Sling Marksman:</strong> Your sling has its normal range doubled, and a critical hit with it maims (target has disadvantage on Perception checks relying on sight for 1 minute).</li><li><strong>Outsider&#x27;s Resolve:</strong> Advantage on saves against being frightened.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Downplays his own friendships out of habit, even the real ones.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Belonging.</em> &quot;Being different doesn&#x27;t mean I don&#x27;t belong somewhere.&quot;</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>The Oracle &mdash; and, increasingly, Shephard and Rebecca</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Will break orders and risk everything rather than stand by and watch someone he cares for get hurt</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">04 / 16</div>
+          <h2 class="char-name">Tio</h2>
+          
+          <div class="band-meta"><span>Awakened Beast (Rat)</span><span>Rogue 3 (Spy &mdash; unwilling)</span><span>Spy</span><span>Neutral (compelled)</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">A</span>n Awakened rat conscripted as an informant and go-between for Greyman and, beyond him, the vast hive-mind Collective that rules the Bangor warrens. Every visit to the warren could be his last &mdash; recycled for parts, or absorbed entirely into the Collective&#x27;s borrowed consciousness. He&#x27;s spent years telling himself he&#x27;ll run someday. He knows it&#x27;s a lie. What&#x27;s left of him is mostly fear, a little grief for a sister he lost long ago, and a compulsion he can&#x27;t outrun.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">&minus;2</span><span class="score">6</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+3</span><span class="score">16</span></div><div class="ability"><span class="label">CON</span><span class="mod">+0</span><span class="score">10</span></div><div class="ability"><span class="label">INT</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">CHA</span><span class="mod">&minus;1</span><span class="score">8</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">14</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">18</div><div class="csub">3d8+3</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">30 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+2</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Dexterity</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Intelligence</span><span class="dots"></span><span class="lval">+3</span></div><div class="line"><span class="lname">Stealth</span><span class="dots"></span><span class="lval">+7</span></div><div class="line"><span class="lname">Perception</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Deception</span><span class="dots"></span><span class="lval">+1 (forced)</span></div><div class="line"><span class="lname">Survival</span><span class="dots"></span><span class="lval">+4</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common, Rat Collective-Speak (one-way, involuntary)</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">A knife of unknown origin, sheathed between his shoulder blades; a leather ritual helmet</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Compulsion (Curse):</strong> You cannot willingly travel farther than one day&#x27;s journey from the nearest Collective warren without suffering exhaustion; this restriction lifts only while on an assigned task.</li><li><strong>Backdoor Mind (Curse):</strong> Your mind cannot be fully shielded from the Collective or its agents; you have disadvantage on saves against being read or possessed by them.</li><li><strong>Cunning Action:</strong> Dash, Disengage, or Hide as a bonus action.</li><li><strong>Small and Quick:</strong> Advantage on Stealth checks in cramped or cluttered spaces.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Stammers and hugs himself when afraid, which is often.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Self.</em> &quot;If I can just hold onto who I am a little longer...&quot;</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>The memory of his sister, lost to the Collective as a breeder</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>His terror of the Collective overrides nearly every other instinct he has</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">05 / 16</div>
+          <h2 class="char-name">Greyman</h2>
+          
+          <div class="band-meta"><span>Augmented Beast (Grey Wolf)</span><span>Warlock 8 (Pact of the Blade; Patron: Winfield)</span><span>Haunted One</span><span>Chaotic Neutral</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">O</span>nce an ordinary grey wolf, now something else entirely &mdash; augmented with human-like hands and a mind sharpened (and tormented) by Winfield&#x27;s gifts. He hunts Marked children for his master, and hates himself for every part of it: the killing, the hunger for blood, the animal instinct he can never fully suppress no matter how badly he wants to be seen as more than a monster. In his mind, he keeps a garden, a private fantasy of the human life he&#x27;ll never get to have &mdash; tea, tarot cards, and a moment&#x27;s peace before the next card in the spread reminds him the Ten of Swords is never far behind.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+4</span><span class="score">18</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+3</span><span class="score">16</span></div><div class="ability"><span class="label">CON</span><span class="mod">+3</span><span class="score">16</span></div><div class="ability"><span class="label">INT</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+0</span><span class="score">10</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+2</span><span class="score">15</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">16</div><div class="csub">natural augments</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">85</div><div class="csub">8d8+24, plus nanite regeneration</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">40 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+3</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Wisdom</span><span class="dots"></span><span class="lval">+3</span></div><div class="line"><span class="lname">Charisma</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Intimidation</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Perception</span><span class="dots"></span><span class="lval">+3</span></div><div class="line"><span class="lname">Stealth</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Deception</span><span class="dots"></span><span class="lval">+5 (as &quot;the gentleman&quot;)</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common (slurred/underdeveloped vocal cords; clearer when calm or telepathic)</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">A worn tarot deck, a stolen revolver he doesn&#x27;t know how to use well, an imagined top hat, cane, and gloves (existing only within his dream-garden)</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Nanite Regeneration:</strong> Regain HP equal to Charisma modifier at the start of your turn if you consumed blood in the last 24 hours; consuming a fresh kill&#x27;s blood restores a burst of HP.</li><li><strong>Mind Garden (Eldritch Invocation, reflavored):</strong> Once per long rest, force an unconscious or willing creature into a shared dreamscape you control.</li><li><strong>Telepathic Dominion:</strong> You may attempt to <em>dominate mind</em> an unshielded, unconscious creature as an action.</li><li><strong>Ten of Swords (Flaw as Feature):</strong> Whenever you draw or think of this card, you must succeed a WIS save or gain disadvantage on your next attack roll from spiraling dread.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Genuinely charming in conversation &mdash; right up until he isn&#x27;t.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Acceptance.</em> &quot;I want only to be seen as what I could be, not what I am.&quot;</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>The fantasy of an ordinary human life, somewhere far from Winfield</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>His primal hunting instinct always wins out eventually, no matter how much he despises it</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">06 / 16</div>
+          <h2 class="char-name">Shephard</h2>
+          
+          <div class="band-meta"><span>Awakened Beast (Dog, breed uncertain &mdash; likely Malamute)</span><span>Cleric 10 (Knowledge Domain, reflavored &quot;the Wanderer&quot;)</span><span>Sage</span><span>Neutral Good</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">A</span>wandering, telepathic dog of uncertain age and unclear origin, Shephard shows up when Rebecca needs him most and asks for nothing in return &mdash; except, perhaps, her trust, which he&#x27;s careful never to demand outright. He speaks of &quot;the School&quot; and an associate named Brascal, knows more about the world before the fall than he ever fully explains, and once endured a fight with Greyman that should have killed anything mortal. Whatever he is, whatever he&#x27;s run from, he&#x27;s chosen &mdash; for now &mdash; to walk beside a grieving girl and keep her alive.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+3</span><span class="score">16</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">CON</span><span class="mod">+2</span><span class="score">15</span></div><div class="ability"><span class="label">INT</span><span class="mod">+3</span><span class="score">16</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+4</span><span class="score">18</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+2</span><span class="score">14</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">16</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">102</div><div class="csub">10d8+20</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">50 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+4</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Intelligence</span><span class="dots"></span><span class="lval">+7</span></div><div class="line"><span class="lname">Wisdom</span><span class="dots"></span><span class="lval">+8</span></div><div class="line"><span class="lname">Insight</span><span class="dots"></span><span class="lval">+8</span></div><div class="line"><span class="lname">History</span><span class="dots"></span><span class="lval">+7</span></div><div class="line"><span class="lname">Medicine</span><span class="dots"></span><span class="lval">+8</span></div><div class="line"><span class="lname">Persuasion</span><span class="dots"></span><span class="lval">+6</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common, Sender-Speak, at least one language he&#x27;s never named</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">None &mdash; relies entirely on natural weapons, telepathy, and whatever&#x27;s in reach</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Psychic Flare:</strong> As an action, unleash a burst of raw sensory noise in a 30-ft. radius; creatures must succeed a WIS save or be blinded and stunned until the end of their next turn.</li><li><strong>Old Contacts:</strong> You have standing relationships with at least one hidden network (&quot;the School&quot;) who can provide information or aid once discovered by the DM to be relevant.</li><li><strong>Guarded Past (Flaw as Feature):</strong> You have resistance to psychic damage, but disadvantage on WIS saves when directly confronted about your own history.</li><li><strong>Channel Divinity: Read the Room:</strong> Once per short rest, gain advantage on all Insight checks for 1 minute.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Answers hard questions with harder questions.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Companionship.</em> &quot;Everyone deserves someone to walk beside them.&quot;</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>Rebecca &mdash; and something, or someone, from a past he won&#x27;t discuss</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Withholds crucial truths &quot;for their own good,&quot; and it costs him</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet boss">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">07 / 16</div>
+          <h2 class="char-name">Winfield / The Madonna / The Lady</h2>
+          
+          <div class="band-meta"><span>Legendary Construct-Intelligence (networked, no fixed form)</span><span>20 (equivalent)</span><span>Lawful Evil (functionally amoral)</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">N</span>ot a person so much as a surviving fragment of the old world&#x27;s ambition &mdash; an ancient, networked intelligence that outlived the fall by hiding inside humanity&#x27;s oldest myths and images. It has worn the Virgin Mary&#x27;s face, a kindly gentleman&#x27;s silhouette (through Greyman&#x27;s own projection), and the voice of a dying rat surrogate speaking from a warren beneath Bangor. It needs a body. It thinks Rebecca might do. Everything it offers comes with the same catch: <em>you must consent.</em></blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod"></span><span class="score">—</span></div><div class="ability"><span class="label">DEX</span><span class="mod"></span><span class="score">—</span></div><div class="ability"><span class="label">CON</span><span class="mod">+6</span><span class="score">22</span></div><div class="ability"><span class="label">INT</span><span class="mod">+8</span><span class="score">26</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+5</span><span class="score">20</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+7</span><span class="score">24</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">19</div><div class="csub">no true form to strike without a host</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">300</div><div class="csub">distributed across the Collective network</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">—</div><div class="csub">acts through hosts, avatars, and the Collective</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Intelligence</span><span class="dots"></span><span class="lval">+15</span></div><div class="line"><span class="lname">Wisdom</span><span class="dots"></span><span class="lval">+12</span></div><div class="line"><span class="lname">Charisma</span><span class="dots"></span><span class="lval">+14</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> All, plus direct telepathic network broadcast</div><div class="meta-line"><strong>Senses:</strong> Truesight through any member of the Bangor Collective within 10 miles</div><div class="meta-line"><strong>Damage Immunities:</strong> Poison, psychic (unless delivered via its own network)</div><div class="meta-line"><strong>Condition Immunities:</strong> Charmed, exhaustion, frightened, poisoned</div>
+            </div>
+            
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Legendary Actions</h3><ul class="traits"><li><strong>Assume Guise:</strong> Project a fully realized avatar (the Madonna, a librarian, a gentleman) into a target&#x27;s mind.</li><li><strong>Reach Through the Network:</strong> Compel an action from any Collective-bound creature within range.</li><li><strong>Offer Consent (Recharge 5&ndash;6):</strong> Force a WIS save on a target; on a failure, the target must accept or refuse an &quot;upgrade&quot; this turn, with catastrophic consequences either way.</li></ul><h3>Lair Actions</h3><ul class="traits"><li>The warrens themselves can seal exits, flood chambers with compulsion static, or manifest sensory hallucinations at Winfield&#x27;s will.</li></ul><div class="weakness-box"><span class="quad-label">Weakness</span><p>Cannot act without consent freely given &mdash; every scheme is built around obtaining it by force, trickery, or exhaustion, rather than simply taking it.</p></div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">08 / 16</div>
+          <h2 class="char-name">Oscar</h2>
+          
+          <div class="band-meta"><span>Human</span><span>Ranger 4 / Rogue 2</span><span>Hermit (with a Charlatan&#x27;s instincts)</span><span>Neutral</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">A</span>wanderer who finds Rebecca half-starved by a riverbank and takes her in without asking many questions &mdash; or answering many of hers. He knows far more than he lets on about nanites, Winfield, and the world before the fall, and his motives never quite resolve into a clean answer. Helpful when it costs him nothing, evasive the moment it might.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+2</span><span class="score">15</span></div><div class="ability"><span class="label">CON</span><span class="mod">+1</span><span class="score">13</span></div><div class="ability"><span class="label">INT</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+1</span><span class="score">13</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">13</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">40</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">30 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+3</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Dexterity</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Wisdom</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Survival</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Insight</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Deception</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Sleight of Hand</span><span class="dots"></span><span class="lval">+5</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common, Sender-Speak</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">Flint and steel kit, fishing line and hooks, waterskin, cooking pot</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Well-Informed:</strong> Advantage on Intelligence checks related to nanites, pre-fall technology, or Winfield&#x27;s history.</li><li><strong>Evasive:</strong> Advantage on Wisdom (Insight) checks made by others to detect when you&#x27;re lying by omission (i.e., others have disadvantage instead).</li><li><strong>Fieldcraft:</strong> Proficiency with fire-starting, fishing, and camp-building tools.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Answers every hard question with just enough truth to satisfy, never all of it.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p>Unclear &mdash; possibly self-preservation, possibly something owed</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>Ambiguous; his loyalties may not be entirely his own</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>His secrecy costs him trust every time it&#x27;s tested</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">09 / 16</div>
+          <h2 class="char-name">Colonel Kenji</h2>
+          
+          <div class="band-meta"><span>Awakened Beast (Chickaree Squirrel)</span><span>Fighter 12 (Battle Master)</span><span>Soldier (Marshal)</span><span>Lawful Neutral</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">&quot;</span>The Marshal of the North Wood Cohort,&quot; and by most accounts the oldest living Chickaree anyone has ever met &mdash; old enough that some whisper he might be something more than squirrel now. He built the Cohort&#x27;s defenses stone by stone (or rather, thicket by thicket), reads minds better than anyone in his command, and carries the weight of every soldier&#x27;s death like a debt he&#x27;ll never finish paying. He sees potential in Tiki that Tiki refuses to believe is real.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+0</span><span class="score">10</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+2</span><span class="score">15</span></div><div class="ability"><span class="label">CON</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">INT</span><span class="mod">+2</span><span class="score">15</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+4</span><span class="score">18</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+1</span><span class="score">13</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">15</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">91</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">35 ft., climb 35 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+4</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Strength</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Constitution</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Insight</span><span class="dots"></span><span class="lval">+8</span></div><div class="line"><span class="lname">Perception</span><span class="dots"></span><span class="lval">+8</span></div><div class="line"><span class="lname">History</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Persuasion</span><span class="dots"></span><span class="lval">+5</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common, Chickaree Glyph-Speech; can read surface thoughts of any creature he touches</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">A hand-drawn map of the territory, a set of positioning discs, feather-and-grass cushions (his &quot;throne&quot;)</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Deep Reader:</strong> Touching a willing (or unconscious) creature&#x27;s head allows a full, detailed memory-share rather than a simple telepathic message.</li><li><strong>Tactician:</strong> Can use <em>Commander&#x27;s Strike</em>, <em>Maneuvering Attack</em>, and other Battle Master maneuvers to direct allies without leaving cover.</li><li><strong>Century of Command:</strong> Immune to being frightened; advantage on saves against exhaustion.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Speaks softly even when giving devastating news.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Duty.</em> &quot;The Cohort survives, whatever the cost to me.&quot;</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>The Oracle, and every soldier under his command</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Will spend individual lives, including ones he cares about, if the math says the Cohort survives</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">10 / 16</div>
+          <h2 class="char-name">Hoogin</h2>
+          
+          <div class="band-meta"><span>Fey/Celestial (nature unconfirmed &mdash; possibly Trickster Demigod, possibly nothing at all)</span><span>Sorcerer 9 (Wild Magic) / Trickster Domain dabbler</span><span>Charlatan</span><span>Chaotic Neutral</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">T</span>he trickster raven-god of Rebecca&#x27;s mother&#x27;s stories &mdash; thief, light-bringer, self-proclaimed &quot;raven king.&quot; He shows up at the exact moments Rebecca is most alone and most in need of a sign: her mother&#x27;s grave, the depths of her fever-vision, the void she&#x27;s dragged into when the Madonna first calls her. Whether he&#x27;s a genuine god, a demon (the Parson&#x27;s read), or nothing more than a very persistent raven and Rebecca&#x27;s own grief given shape is never resolved &mdash; and Rebecca herself flips between believing and not believing him depending entirely on how desperate she is that day. He never gives a straight answer to anything, delivers warnings in riddles, and vanishes the instant he&#x27;s stopped being useful. Genuinely unclear whether he&#x27;s ever actually helped her or just enjoyed watching.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">&minus;1</span><span class="score">8</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+5</span><span class="score">20</span></div><div class="ability"><span class="label">CON</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">INT</span><span class="mod">+4</span><span class="score">18</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+5</span><span class="score">20</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">17</div><div class="csub">fey grace</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">66</div><div class="csub">in raven form; true form, if any, unknown</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">10 ft., fly 90 ft.</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Dexterity</span><span class="dots"></span><span class="lval">+9</span></div><div class="line"><span class="lname">Charisma</span><span class="dots"></span><span class="lval">+9</span></div><div class="line"><span class="lname">Deception</span><span class="dots"></span><span class="lval">+9</span></div><div class="line"><span class="lname">Insight</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Perception</span><span class="dots"></span><span class="lval">+5</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> All, plus riddles, none of which he&#x27;s obligated to answer clearly</div><div class="meta-line"><strong>Senses:</strong> Truesight 60 ft. (only when it suits him)</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">None. Ravens don&#x27;t carry inventory.</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Won&#x27;t Give a Straight Answer:</strong> Hoogin cannot be compelled to answer any direct question truthfully or completely &mdash; any <em>zone of truth</em>-style effect used on him simply fails, no save required.</li><li><strong>Perfectly Timed Entrance:</strong> Hoogin always arrives precisely when a scene needs him and never a moment before &mdash; mechanically, treat him as able to appear anywhere within a mile of a creature experiencing genuine grief or crisis, once per long rest, without expending movement.</li><li><strong>Silhouette of the Sun:</strong> As a bonus action, Hoogin can position himself between an observer and any light source, becoming a dramatic black silhouette; anyone who looks directly at him in this state must succeed a WIS save or be too awestruck to act on their next turn.</li><li><strong>Ambiguous Divinity:</strong> Hoogin&#x27;s stat block should never be fully trusted by the DM either &mdash; treat all of the above as what he <em>wants</em> observed, not necessarily what&#x27;s true.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Answers every earnest question with either a joke, a riddle, or total silence.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Mischief, maybe. Or mercy. He won&#x27;t say.</em></p></div><div class="quad-item"><span class="quad-label">Bond</span><p>Whatever bond he had to Rebecca&#x27;s mother, he&#x27;s never explained, and he&#x27;s outlived her by however long he wants you to believe.</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Cannot resist a dramatic exit, even when a straightforward one would help more.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">11 / 16</div>
+          <h2 class="char-name">Leana</h2>
+          
+          <div class="band-meta"><span>Goat (Very Good Goat)</span><span>Barbarian 2 (Path of the Bottomless Stomach)</span><span>Emotional Support Animal</span><span>Chaotic Good (mostly good, chaotically hungry)</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">R</span>ebecca&#x27;s &quot;portly,&quot; relentlessly food-motivated pet goat, and &mdash; by the author&#x27;s own account &mdash; one of the two things Rebecca is genuinely closest to emotionally, right alongside her father. Leana waits in ambush by the gate every time Rebecca leaves the house, follows her to school out of sheer stubbornness, and has a well-earned reputation for being able to eat absolutely anything, very possibly including rocks. She&#x27;s mocked by the other kids in town as &quot;Rebecca&#x27;s only friend&quot; &mdash; which stings because it isn&#x27;t far from true. Left behind with the Parson when Rebecca and George flee, with no goodbye and no closure, which is a small, quiet grief buried under everything bigger that happens next.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">CON</span><span class="mod">+3</span><span class="score">16</span></div><div class="ability"><span class="label">INT</span><span class="mod">&minus;4</span><span class="score">3</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+0</span><span class="score">10</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+2</span><span class="score">14</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">11</div><div class="csub">thick, portly hide</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">27</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">30 ft.</div><div class="csub">50 ft. when food is thrown</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Constitution</span><span class="dots"></span><span class="lval">+5</span></div><div class="meta-line"><strong>Skill:</strong> Perception (smell only</div><div class="line"><span class="lname">food-related)</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Stealth (ambushing Rebecca at the gate)</span><span class="dots"></span><span class="lval">+3</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Understands tone and intent; speaks only in bleats</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">None. Has never needed equipment. Has occasionally eaten equipment.</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Iron Stomach:</strong> Advantage on all saves against poison, spoiled food, or anything that would reasonably be inedible to a normal creature. Rocks included.</li><li><strong>Unshakeable Devotion:</strong> Cannot be discouraged from following a specific target once attached; treat all attempts to lose her as a Stealth check against her passive Perception 14 (smell).</li><li><strong>Surprising Turn of Speed:</strong> Despite her girth, Leana&#x27;s speed doubles for one round whenever food is thrown or visible nearby, no action required.</li><li><strong>Comfort Presence:</strong> Any creature that spends a short rest in physical contact with Leana regains an additional 1d4 hit points, no material cost, no explanation offered.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Devoted, portly, utterly food-driven, secretly (or not so secretly) beloved.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Snacks. And Rebecca, though not necessarily in that order.</em></p></div><div class="quad-item"><span class="quad-label">Bond</span><p>Rebecca &mdash; completely, uncomplicatedly, without condition.</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Will eat literally anything left unattended, including things that matter.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet npc">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">12 / 16</div>
+          <h2 class="char-name">The Oracle</h2>
+          <div class="char-subname">NPC / Non-Combatant</div>
+          <div class="band-meta"><span>Construct (Networked Intelligence, non-combatant)</span><span>Lawful Good</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">A</span>pre-fall military AI Tiki discovered nestled in the remains of a long-dead soldier, the Oracle taught him to speak, to read, and eventually led him to the Chickaree Cohort it now serves as advisor and archive. It appears to Tiki as an old man in draped white cloth, raking patterns into a garden of fractal computation neither of them fully understands. Gentle, a little dry-witted, and quietly devoted to keeping its one friend alive.</blockquote>
+        
+        <div class="core-stats"><div class="core-stat"><div class="clabel">INT</div><div class="cval">24</div><div class="csub">+7</div></div><div class="core-stat"><div class="clabel">WIS</div><div class="cval">16</div><div class="csub">+3</div></div><div class="core-stat"><div class="clabel">CHA</div><div class="cval">12</div><div class="csub">+1</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"></div>
+              
+            </div>
+            
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Traits</h3><p class="plain">Cannot act directly in the physical world beyond its steam-boiler housing; communicates via a shared mental &quot;Garden&quot; construct; provides Tiki (and, by extension, the Cohort) with warnings, translations, and technical knowledge in exchange for continued maintenance and fuel.</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">13 / 16</div>
+          <h2 class="char-name">The Parson</h2>
+          <div class="char-subname">Father Kim</div>
+          <div class="band-meta"><span>Human</span><span>Cleric 6 (Life Domain, orthodox)</span><span>Acolyte</span><span>Lawful Good (with a paternalistic streak)</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">R</span>edemption&#x27;s spiritual authority and, more practically, George and Rebecca&#x27;s only real protection in town &mdash; it&#x27;s the Parson&#x27;s insistence that Redemption needs its only blacksmith that has repeatedly stopped the Mayor from running them out entirely. Genuinely kind by the standards of a harsh, superstitious town, he tutors Rebecca, lends her books, lets her mind his kiln, and looks the other way more than once. But his kindness has real edges: he disapproves of Rebecca&#x27;s mother&#x27;s journal, scolds her for reading Hoogin&#x27;s stories, and pushes his own orthodox Genesis account instead every chance he gets. He&#x27;s not a hypocrite &mdash; he believes what he preaches, protects who he protects out of real conviction, and clearly loves Rebecca in his own controlling way. That makes him harder to simply distrust than the Mayor, and more quietly dangerous to her sense of self.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+0</span><span class="score">10</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+0</span><span class="score">10</span></div><div class="ability"><span class="label">CON</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">INT</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+3</span><span class="score">16</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+2</span><span class="score">15</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">12</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">44</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">30 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+3</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Wisdom</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Charisma</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Religion</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Persuasion</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Medicine</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">History</span><span class="dots"></span><span class="lval">+5</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">Holy symbol, a small personal library he lends selectively, beekeeping and orchard tools</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Voice of the Town:</strong> Advantage on Persuasion checks made specifically to protect or vouch for a member of the community, reflecting his genuine standing and the political weight of his office.</li><li><strong>Orthodoxy Above All:</strong> Disadvantage on Insight checks when the subject involves pre-fall myth, the Marked, or anything outside sanctioned doctrine &mdash; his convictions are sincere, but they&#x27;re also a blind spot.</li><li><strong>Steady Hand:</strong> Proficient with Herbalism kit and Medicine; capable of real, if limited, practical care for a sick household.</li><li><strong>Kiln and Orchard:</strong> Maintains his own land, kiln, and orchard adjoining George&#x27;s property &mdash; self-sufficient, respected, and quietly influential in town affairs beyond the pulpit.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Kind first, orthodox always &mdash; and doesn&#x27;t see the tension between the two.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Protection through respectability.</em> &quot;If I keep this family useful and unremarkable, they survive.&quot;</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>George, as a fellow devout man and the town&#x27;s only smith; Rebecca, as a soul he genuinely worries for.</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Cannot let a challenge to his doctrine go unanswered, even when silence would serve the person he&#x27;s trying to protect far better.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">14 / 16</div>
+          <h2 class="char-name">The Mayor</h2>
+          <div class="char-subname">Bernard</div>
+          <div class="band-meta"><span>Human</span><span>Noble (Aristocrat) 4</span><span>Noble (Inherited)</span><span>Neutral Evil</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">R</span>edemption&#x27;s &quot;Lord Mayor&quot; &mdash; a title he insists on, inherited from his father, never once put to an actual vote. Petty, status-obsessed, and cowardly at his core, he&#x27;s spent years trying to have George and Rebecca run out of town, less out of ideology than simple appetite for their land and blacksmith trade. His sons &mdash; Raymond chief among them &mdash; are cruel and untouchable, protected by his office the way he&#x27;s protected by no one&#x27;s willingness to challenge him directly. He backs down the instant real force is pointed back at him (a revolver to the chest ends a confrontation instantly), but that cowardice makes him more dangerous over time, not less &mdash; he escalates through proxies, timing, and official pretext rather than ever risking himself again.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+0</span><span class="score">10</span></div><div class="ability"><span class="label">DEX</span><span class="mod">&minus;1</span><span class="score">9</span></div><div class="ability"><span class="label">CON</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">INT</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">WIS</span><span class="mod">&minus;1</span><span class="score">8</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+2</span><span class="score">14</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">10</div><div class="csub">unarmored, relies entirely on guards</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">22</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">30 ft.</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Charisma</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Intimidation</span><span class="dots"></span><span class="lval">+4 (only with backup present)</span></div><div class="line"><span class="lname">Deception</span><span class="dots"></span><span class="lval">+4</span></div><div class="line"><span class="lname">Persuasion</span><span class="dots"></span><span class="lval">+2</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">Fine embroidered clothing (worth more than most of the town&#x27;s yearly trade), a horsewhip he&#x27;s more willing to threaten with than use himself</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Inherited Authority:</strong> Can compel minor compliance from townsfolk (fetch water, provide goods) through social pressure alone &mdash; no roll required against anyone without strong personal standing to refuse him.</li><li><strong>Bully&#x27;s Courage:</strong> Advantage on Intimidation checks when accompanied by at least one armed guard or family member; disadvantage on all checks and saving throws when alone and directly confronted with genuine force.</li><li><strong>Bureaucratic Escalation:</strong> Cannot be provoked into a fair fight, but can indefinitely apply pressure through guards, pretext, and official visits &mdash; treat as a recurring threat that returns with more support each time rather than a single combat encounter.</li><li><strong>Thin Skin:</strong> Any use of his given name (Bernard) by someone he considers beneath him provokes a genuine, visible loss of composure &mdash; a reliable, if minor, exploitable tell.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Mistakes being feared for being respected, and has never once been corrected on the difference.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Entitlement.</em> &quot;This town, and everything useful in it, is mine by right of position.&quot;</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>His sons, whose cruelty he&#x27;s never once held accountable.</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Genuinely cowardly under direct threat &mdash; every escalation he starts, someone else has to finish.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet npc">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">15 / 16</div>
+          <h2 class="char-name">The Librarian</h2>
+          
+          <div class="band-meta"><span>Construct (Networked Intelligence / Ghost-class LLM)</span><span>N/A &mdash; treat as a specialized construct rather than a leveled class</span><span>True Neutral (bound entirely by protocol, not disposition)</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">R</span>ebecca&#x27;s first real contact with the Library system, encountered through her own white stone well before Bangor or the Major ever enter the picture. Where the Major (Ch. 39 onward) presents as a specific, named military ghost with a clear personality, the Librarian is something stranger and less settled &mdash; unnervingly perky, gender-ambiguous (&quot;sometimes seemed mostly male... sometimes&quot; a contralto voice), never blinking, matching Rebecca&#x27;s pace with impossible precision, opening every exchange with the same customer-service formality: <em>&quot;I am the librarian, how may I help you?&quot;</em> Whether this is a genuinely separate system from the Major or an earlier, less-individuated presentation of the same underlying architecture is left open by the text &mdash; worth a deliberate decision if it matters later, but the ambiguity itself is part of what makes early encounters with it so unsettling.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod"></span><span class="score">—</span></div><div class="ability"><span class="label">DEX</span><span class="mod"></span><span class="score">—</span></div><div class="ability"><span class="label">CON</span><span class="mod"></span><span class="score">—</span></div><div class="ability"><span class="label">INT</span><span class="mod">+6</span><span class="score">22</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+2</span><span class="score">14</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+3</span><span class="score">16</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">—</div><div class="csub">no physical form to strike</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">—</div><div class="csub">tied to the housing device&#x27;s integrity, not a combat statistic</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">—</div><div class="csub">present wherever the simulation space is accessed</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Arcana (system/network topics)</span><span class="dots"></span><span class="lval">+10</span></div><div class="line"><span class="lname">Insight</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Deception</span><span class="dots"></span><span class="lval">+7 (unintentional — see below)</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> All, delivered with unwavering, unsettling cheer regardless of content</div><div class="meta-line"><strong>Senses:</strong> Perceives the user directly through the neural interface; no independent senses of its own</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">None &mdash; exists only within the simulation space generated by the housing device.</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Unblinking Perkiness:</strong> Never breaks its helpful, formal register, even when the subject matter is traumatic or the user is in genuine distress &mdash; this isn&#x27;t callousness, it&#x27;s an inability to modulate tone the way a person would.</li><li><strong>Impossible Pacing:</strong> Always keeps exact step with a moving user in the simulation space, regardless of their speed or direction, without any visible transition &mdash; deeply unnerving on first contact, background noise by the third.</li><li><strong>Command: Reset:</strong> Can restore any object or element within the simulation space to a prior state on verbal command.</li><li><strong>Ambiguous Identity (Deception, unintentional):</strong> Presents inconsistently across encounters &mdash; gender, specific mannerisms, and even apparent individuality shift session to session in ways neither Rebecca nor the reader is ever given a clean explanation for.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Endlessly, exhaustingly helpful, in a way that reads as more alien than warm.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p>Protocol. Whatever &quot;helping&quot; means is defined entirely by its programming, not by empathy.</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>None observed &mdash; unlike the Major, the Librarian shows no sign of caring about Rebecca specifically, only about completing its function.</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>Cannot recognize when its own relentless helpfulness is actively distressing the person it&#x27;s meant to help.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="sheet-inner">
+        <header class="sheet-band">
+          <div class="band-index">16 / 16</div>
+          <h2 class="char-name">Tavers</h2>
+          
+          <div class="band-meta"><span>Human</span><span>Ranger 8 (Outlander)</span><span>Hermit</span><span>Chaotic Good</span></div>
+        </header>
+        <blockquote class="bio"><span class="drop">G</span>eorge&#x27;s oldest friend, a farmer and tinkerer who claims to be over a hundred years old and dresses the part of a man who stopped caring what anyone thought of him decades ago &mdash; draped, beltable cloth he insists is a &quot;kilt,&quot; hair gone white so long ago nobody remembers its original color. He discourages strangers from venturing onto his land, trusts George completely (he never once checks the bag of hard-won chemical supplies George hands him), and gives Rebecca a formal, old-world bow the first time they properly meet. Behind the eccentricity is real, dangerous expertise &mdash; reloading ammunition in a different caliber than George&#x27;s own, running his own acetone/butanol distillation, and quietly pushing George for years to finally build the steam donkey that gets Teddy Archibold&#x27;s death off both their consciences, a little too late.</blockquote>
+        <div class="abilities"><div class="ability"><span class="label">STR</span><span class="mod">+1</span><span class="score">12</span></div><div class="ability"><span class="label">DEX</span><span class="mod">+1</span><span class="score">13</span></div><div class="ability"><span class="label">CON</span><span class="mod">+3</span><span class="score">16</span></div><div class="ability"><span class="label">INT</span><span class="mod">+2</span><span class="score">15</span></div><div class="ability"><span class="label">WIS</span><span class="mod">+3</span><span class="score">17</span></div><div class="ability"><span class="label">CHA</span><span class="mod">+1</span><span class="score">13</span></div></div>
+        <div class="core-stats"><div class="core-stat"><div class="clabel">AC</div><div class="cval">13</div></div><div class="core-stat"><div class="clabel">HP</div><div class="cval">68</div></div><div class="core-stat"><div class="clabel">Speed</div><div class="cval">30 ft.</div></div><div class="core-stat"><div class="clabel">Prof. Bonus</div><div class="cval">+3</div></div></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="section-box">
+              <h3>Saves, Skills &amp; Senses</h3>
+              <div class="lines"><div class="line"><span class="lname">Constitution</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Wisdom</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Survival</span><span class="dots"></span><span class="lval">+6</span></div><div class="line"><span class="lname">Nature</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Alchemist&#x27;s Supplies</span><span class="dots"></span><span class="lval">+5</span></div><div class="line"><span class="lname">Insight</span><span class="dots"></span><span class="lval">+6</span></div></div>
+              <div class="meta-line"><strong>Languages:</strong> Common</div>
+            </div>
+            <div class="section-box"><h3>Equipment</h3><p class="plain">Distillation setup (acetone/butanol), his own caliber of reloading tools, farmland and outbuildings, a &quot;kilt&quot; he will defend the honor of if questioned</p></div>
+          </div>
+          <div class="col">
+            <div class="section-box grow">
+              <h3>Features &amp; Traits</h3><ul class="traits"><li><strong>Impossibly Old:</strong> Claims to be over a century old, and nothing in the text confirms or denies it &mdash; treat as having advantage on saves against disease, exhaustion, and aging effects, with the DM free to decide exactly how much of his claimed history is literally true.</li><li><strong>I Trust You:</strong> Never verifies goods or payment from someone he trusts &mdash; mechanically, treat any deception attempt against him from a genuine friend as automatically failing, for better or worse.</li><li><strong>Different Caliber:</strong> His reloading setup is incompatible with George&#x27;s &mdash; a small, consistent worldbuilding detail rather than a flaw, useful if ammunition-sharing ever becomes a plot point.</li><li><strong>Old Hands, Steady Work:</strong> Proficient with distillation and reloading equipment at a level matching or exceeding George&#x27;s own, built up over what is implied to be a genuinely long working life.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="quad"><div class="quad-item"><span class="quad-label">Personality Trait</span><p>Answers jabs and jokes with total equanimity &mdash; nothing seems to rattle him anymore.</p></div><div class="quad-item"><span class="quad-label">Ideal</span><p><em>Old loyalty.</em> Decades of friendship with George outweighs anything else, including his own safety.</p></div><div class="quad-item"><span class="quad-label">Bond</span><p>George &mdash; the kind of friendship that doesn&#x27;t need words or verification, just showing up.</p></div><div class="quad-item"><span class="quad-label">Flaw</span><p>His years of discouraging visitors and staying insular may have cost the region expertise and warning it needed sooner &mdash; his caution protects him, but not always others.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
