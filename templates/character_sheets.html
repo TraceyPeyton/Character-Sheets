@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Sheet Workshop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/character_sheets.js') }}"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Rebecca and the Rats of Bangor</p>
+        <h1>Character Sheet Workshop</h1>
+        <p class="lede">Edit the Markdown compendium, regenerate the printable sheets, and preview the result without leaving the local app.</p>
+      </div>
+      <div class="actions">
+        <form action="{{ url_for('regenerate') }}" method="post">
+          <button type="submit">Regenerate</button>
+        </form>
+        <a class="button secondary" href="{{ url_for('preview') }}" target="_blank" rel="noreferrer">Open Printable</a>
+      </div>
+    </header>
+
+    {% if notice %}<section class="notice">{{ notice }}</section>{% endif %}
+    {% if error %}<section class="error"><strong>Generator error</strong><pre>{{ error }}</pre></section>{% endif %}
+
+    <section class="status-grid" aria-label="File status">
+      <div class="status-card">
+        <span class="label">Markdown Source</span>
+        <strong>{{ source_path }}</strong>
+        <span>Updated {{ source_updated }}</span>
+      </div>
+      <div class="status-card">
+        <span class="label">Printable Output</span>
+        <strong>{{ printable_path }}</strong>
+        <span>Updated {{ printable_updated }}</span>
+      </div>
+      <div class="status-card count-card">
+        <span class="label">Characters</span>
+        <strong>{{ characters|length }}</strong>
+        <span>records parsed from Markdown</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <form class="editor-panel" action="{{ url_for('save_source') }}" method="post">
+        <div class="panel-header">
+          <div>
+            <h2>Compendium Markdown</h2>
+            <p>Saving rewrites the Markdown file and regenerates the printable HTML.</p>
+          </div>
+          <button type="submit">Save &amp; Build</button>
+        </div>
+        <textarea name="source_text" spellcheck="true">{{ source_text }}</textarea>
+      </form>
+
+      <aside class="side-panel">
+        <div class="panel-header compact">
+          <div>
+            <h2>Parsed Sheets</h2>
+            <p>The generator found these records in order.</p>
+          </div>
+        </div>
+        <div class="character-list">
+          {% for character in characters %}
+            <article class="character-row">
+              <span class="num">{{ character.index }}</span>
+              <div>
+                <strong>{{ character.title }}</strong>
+                <p>{{ character.race_or_type }}{% if character.class_or_cr %} · {{ character.class_or_cr }}{% endif %}{% if character.alignment %} · {{ character.alignment }}{% endif %}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </aside>
+    </section>
+
+    <section class="preview-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Printable Preview</h2>
+          <p>Use the printable page’s own button to print or save as PDF.</p>
+        </div>
+        <button type="button" class="secondary" data-refresh-preview>Refresh Preview</button>
+      </div>
+      <iframe title="Printable character sheets preview" src="{{ url_for('preview') }}"></iframe>
+    </section>
+  </main>
+</body>
+</html>
