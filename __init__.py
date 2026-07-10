@@ -1,4 +1,4 @@
-﻿"""Local Flask app for editing and regenerating printable character sheets."""
+"""Local Flask app for editing and regenerating printable character sheets."""
 
 from __future__ import annotations
 
@@ -12,11 +12,11 @@ from typing import Any
 from flask import Flask, jsonify, redirect, render_template, request, send_file, url_for
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-CHARACTER_DIR = PROJECT_ROOT / "03_Character_Work"
-SOURCE_MD = CHARACTER_DIR / "Rebecca_and_the_Rats_of_Bangor_Character_Compendium.md"
-PRINTABLE_HTML = CHARACTER_DIR / "Character_Sheets_Printable.html"
-GENERATOR = CHARACTER_DIR / "update_character_sheets_printable.py"
+APP_ROOT = Path(__file__).resolve().parent
+ASSET_DIR = APP_ROOT / "assets"
+SOURCE_MD = ASSET_DIR / "Rebecca_and_the_Rats_of_Bangor_Character_Compendium.md"
+PRINTABLE_HTML = ASSET_DIR / "Character_Sheets_Printable.html"
+GENERATOR = ASSET_DIR / "update_character_sheets_printable.py"
 
 
 def create_app() -> Flask:
@@ -110,7 +110,7 @@ def regenerate_printable() -> dict[str, str | bool]:
         return {"ok": False, "message": f"Generator not found: {GENERATOR}"}
     process = subprocess.run(
         [sys.executable, str(GENERATOR)],
-        cwd=str(PROJECT_ROOT),
+        cwd=str(ASSET_DIR),
         text=True,
         capture_output=True,
         check=False,
