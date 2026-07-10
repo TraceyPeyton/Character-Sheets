@@ -96,7 +96,9 @@
   @media print {
     .toolbar { display: none; }
     body, .desk { background: white; padding: 0; gap: 0; }
-    .sheet { box-shadow: none; width: auto; min-height: 10.5in; page-break-after: always; break-after: page; padding: 0.22in; }
+    .sheet { box-shadow: none; width: auto; height: 10.5in; min-height: 0; page-break-after: always; break-after: page; break-inside: avoid; padding: 0; overflow: hidden; }
+    .sheet-frame { min-height: 0; height: 100%; }
+    .sheet-inner { min-height: 0; height: 100%; padding: 0.16in 0.3in; gap: 8px; }
     .sheet:last-child { page-break-after: auto; }
   }
   @page { size: letter; margin: 0.25in; }
